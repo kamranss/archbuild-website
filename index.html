@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arch Build</title>
+  <meta name="description" content="Maintenance, remodeling, and handyman services in St. Louis.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-row">
+      <a href="#" class="logo">
+        <img src="assets/img/ArhcBuildLogo.jpg" alt="Arch Build logo" class="logo-img">
+      </a>
+
+      <!-- Mobile menu button (shown on small screens) -->
+      <button id="menuButton" class="menu-button" aria-controls="mainNav" aria-expanded="false">☰</button>
+
+      <!-- Navigation -->
+      <nav id="mainNav" class="nav">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <!-- Hero -->
+    <section id="home" class="section hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Reliable Maintenance & Remodeling in St. Louis</h1>
+          <p>Interior, exterior, and commercial work done right—on time and on budget.</p>
+          <div class="row gap">
+           <a href="#projects" class="btn">Explore Our Work</a>
+           <a href="#contact" class="btn btn-outline">Get a Free Design</a>
+          </div>
+        </div>
+        <div class="hero-image" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Services</h2>
+        <p class="muted">Simple overview (we can expand later into separate pages).</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Interior</h3>
+            <ul>
+              <li>Drywall, painting, flooring</li>
+              <li>Bathroom & kitchen updates</li>
+              <li>Carpentry and repairs</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Exterior</h3>
+            <ul>
+              <li>Siding, decks, fencing</li>
+              <li>Gutters, minor roofing, caulking</li>
+              <li>Pressure washing</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Commercial</h3>
+            <ul>
+              <li>Office fit-outs</li>
+              <li>Maintenance plans</li>
+              <li>After-hours work</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Remodeling</h3>
+            <ul>
+              <li>Bathrooms</li>
+              <li>Kitchens</li>
+              <li>Basements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (static cards for now; we can make dynamic later) -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2>Recent Projects</h2>
+        <div class="grid">
+          <div class="card project">
+            <div class="project-img"></div>
+            <div class="project-body">
+              <h4>Bathroom Refresh</h4>
+              <p>Tile repair, vanity install, and new fixtures.</p>
+            </div>
+          </div>
+          <div class="card project">
+            <div class="project-img"></div>
+            <div class="project-body">
+              <h4>Deck Repair</h4>
+              <p>Board replacement and protective staining.</p>
+            </div>
+          </div>
+          <div class="card project">
+            <div class="project-img"></div>
+            <div class="project-body">
+              <h4>Office Paint & Flooring</h4>
+              <p>Weekend work to avoid downtime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- Reviews -->
+<section id="reviews" class="section section-alt">
+  <div class="container">
+    <header style="margin-bottom:18px;">
+      <h2>What Our Customers Say</h2>
+      <p class="muted">Real feedback from homeowners and businesses across St. Louis.</p>
+    </header>
+
+    <div class="reviews-grid">
+      <!-- Summary card -->
+      <article class="review-summary">
+        <div class="g-badge">Google</div>
+        <h3>Arch Build LLC</h3>
+        <div class="score-row">
+          <div class="score">5.0</div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </div>
+        <p class="muted">Based on 4 Google reviews</p>
+        <div class="sum-actions">
+          <button id="openReviews" class="btn">Read More Reviews</button>
+          <a class="btn btn-outline" href="https://www.google.com/search?q=Arch+Build+LLC+reviews" target="_blank" rel="noopener">View on Google</a>
+        </div>
+      </article>
+
+      <!-- Two featured reviews -->
+      <article class="review-card">
+        <div class="review-head">
+          <div class="avatar">A</div>
+          <div>
+            <div class="name">Alonzo Marshall</div>
+            <div class="date muted">December 09, 2024</div>
+          </div>
+        </div>
+        <div class="stars small" aria-label="5 out of 5 stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p>Arch Build did an amazing job on our kitchen, ceilings, and fireplace remodel. Very professional and courteous.</p>
+        <a class="review-link" href="https://www.google.com/search?q=Arch+Build+LLC+reviews" target="_blank" rel="noopener">View on Google</a>
+      </article>
+
+      <article class="review-card">
+        <div class="review-head">
+          <div class="avatar">C</div>
+          <div>
+            <div class="name">Courtney Brooks</div>
+            <div class="date muted">December 09, 2024</div>
+          </div>
+        </div>
+        <div class="stars small" aria-label="5 out of 5 stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p>They are the best! Friendly, respectful, and the work was beautiful. My new fireplace is perfect!</p>
+        <a class="review-link" href="https://www.google.com/search?q=Arch+Build+LLC+reviews" target="_blank" rel="noopener">View on Google</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Modal -->
+<div class="modal" id="reviewsModal" aria-hidden="true" role="dialog" aria-labelledby="reviewsTitle" aria-modal="true">
+  <div class="modal-backdrop" data-close="modal"></div>
+
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="reviewsTitle">Google Reviews</h3>
+      <button class="modal-close" aria-label="Close" data-close="modal">✕</button>
+    </div>
+
+    <!-- This wrapper is the part you asked about -->
+    <div class="modal-body">
+      <div class="modal-grid">
+        <!-- Repeatable review cards -->
+        <article class="review-card">
+          <div class="review-head">
+            <div class="avatar">E</div>
+            <div>
+              <div class="name">Ersin Perek</div>
+              <div class="date muted">December 09, 2024</div>
+            </div>
+          </div>
+          <div class="stars small" aria-label="5 out of 5 stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p>I needed my house renewed and these guys made it brand new. Good pricing and labor. Clean and fast—recommended.</p>
+          <a class="review-link" href="https://www.google.com/search?q=Arch+Build+LLC+reviews" target="_blank" rel="noopener">View on Google</a>
+        </article>
+
+        <article class="review-card">
+          <div class="review-head">
+            <div class="avatar">E</div>
+            <div>
+              <div class="name">Emin Mirzayev</div>
+              <div class="date muted">December 09, 2024</div>
+            </div>
+          </div>
+          <div class="stars small" aria-label="5 out of 5 stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p>Excellent work, fast response, and top quality. Highly recommend Arch Build LLC.</p>
+          <a class="review-link" href="https://www.google.com/search?q=Arch+Build+LLC+reviews" target="_blank" rel="noopener">View on Google</a>
+        </article>
+
+        <article class="review-card highlight">
+          <div class="review-head">
+            <div class="avatar">C</div>
+            <div>
+              <div class="name">Courtney Brooks</div>
+              <div class="date muted">December 09, 2024</div>
+            </div>
+          </div>
+          <div class="stars small" aria-label="5 out of 5 stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p>Best experience I’ve had with contractors. Beautiful results and super respectful crew.</p>
+          <div class="review-photo" aria-hidden="true"></div>
+          <a class="review-link" href="https://www.google.com/search?q=Arch+Build+LLC+reviews" target="_blank" rel="noopener">View on Google</a>
+        </article>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn btn-outline" href="https://www.google.com/search?q=Arch+Build+LLC+reviews" target="_blank" rel="noopener">See All on Google</a>
+        <button class="btn" data-close="modal">Close</button>
+      </div>
+    </div>
+    <!-- end .modal-body -->
+  </div>
+</div>
+
+
+    <!-- Instagram + Google Reviews area
+    <section id="social" class="section">
+      <div class="container">
+        <h2>From Instagram & Google</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Instagram</h3>
+            <p class="muted">Embed a post or a small grid. Replace the block below with your preferred embed.</p>
+            Example Instagram single post embed:
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/POST_ID/" data-instgrm-version="14"></blockquote>
+            <script async src="//www.instagram.com/embed.js"></script>
+           
+            <div class="placeholder">Instagram feed goes here</div>
+          </div>
+
+          <div class="card">
+            <h3>Google Reviews</h3>
+            <p class="muted">Quick option: embed your Google Business Profile map (shows rating and a link to reviews).</p>
+           
+           
+            Replace the src below with your place's Embed map URL
+            <div class="map-wrap">
+              <iframe
+                title="Google Map"
+                src="https://www.google.com/maps/embed?pb="
+                width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+
+    <!-- Social: Instagram post + Office Map -->
+<section id="social" class="section">
+  <div class="container">
+    <h2>From Instagram & Our Office</h2>
+
+    <div class="grid two">
+      <!-- Instagram -->
+      <article class="card ig-card">
+        <h3>Latest on Instagram</h3>
+        <p class="muted">We share recent projects and progress clips.</p>
+
+        <!-- CHANGE ONLY THIS URL to your latest post -->
+        <blockquote class="instagram-media"
+          data-instgrm-permalink="https://www.instagram.com/p/POST_ID/"
+          data-instgrm-version="14"
+          style="background:#fff; border:0; margin: 0 auto; max-width:540px; width:100%;">
+        </blockquote>
+
+        <div class="row" style="margin-top:10px;">
+          <a class="btn btn-outline" href="https://instagram.com/archbuildllc" target="_blank" rel="noopener">
+            See more on Instagram
+          </a>
+        </div>
+      </article>
+
+      <!-- Google Map -->
+      <article class="card">
+        <h3>Our Office</h3>
+        <p class="muted" id="officeAddress">1234 Example St, St. Louis, MO</p>
+
+        <div class="map-wrap" style="margin-top:8px;">
+          <iframe
+            title="Arch Build Office Map"
+            src="https://www.google.com/maps?q=10424+Manchester+Road+Kirkwood+MO+63122&output=embed"
+            width="100%" height="280" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <a class="btn"
+            href="https://www.google.com/maps/search/?api=1&query=10424+Manchester+Road+Kirkwood+MO+63122"
+            target="_blank" rel="noopener">Directions</a>
+        </div>
+
+      </article>
+    </div>
+  </div>
+</section>
+
+
+    <!-- About -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <h2>About Us</h2>
+        <p>We’re a small, detail-focused team serving St. Louis. Licensed, insured, and respectful of your space and schedule.</p>
+        <ul class="checks">
+          <li>Clear estimates and timelines</li>
+          <li>Clean job sites</li>
+          <li>Local, friendly support</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Request a Quote</h2>
+        <form id="contactForm" class="form" novalidate>
+          <div class="row">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="name" required placeholder="Jane Doe">
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" required placeholder="name@example.com">
+            </label>
+          </div>
+          <div class="row">
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" name="phone" placeholder="(314) 555‑1234">
+            </label>
+            <label class="field">
+              <span>Service</span>
+              <select name="service" required>
+                <option value="">Choose…</option>
+                <option>Interior</option>
+                <option>Exterior</option>
+                <option>Commercial</option>
+                <option>Remodeling</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Message</span>
+            <textarea name="message" rows="4" placeholder="Tell us a little about the work."></textarea>
+          </label>
+          <div class="row gap">
+            <button type="submit" class="btn">Send</button>
+            <p id="formStatus" class="muted" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <strong>Arch Build</strong><br>
+        St. Louis, MO<br>
+        <a href="tel:+13145551234">(314) 555‑1234</a> · <a href="mailto:hello@archbuild.com">hello@archbuild.com</a>
+      </div>
+      <nav class="footer-nav">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
