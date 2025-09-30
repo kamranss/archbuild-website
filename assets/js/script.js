@@ -113,21 +113,64 @@ document.addEventListener('keydown', (e) => {
 
 
 
+
+// Raw share links from Google Drive
+const rawLinks = [
+  "https://drive.google.com/file/d/1kuc3XVPdYM4HBfp1wlSXtdOixckAD-6l/view?usp=sharing",
+  "https://drive.google.com/file/d/1Bl_hzrODTg921Mrt6Dk4H4o7f2djkeGD/view?usp=sharing",
+  "https://drive.google.com/file/d/12dUcla_q4OX5BL1zA305NcAnUct-93M6/view?usp=sharing"
+];
+
+
+
+
+function toDriveViewURL(url) {
+  try {
+    // /file/d/FILE_ID/...
+    const d = url.match(/\/file\/d\/([^/]+)/);
+    if (d && d[1]) return `https://drive.google.com/uc?export=view&id=${d[1]}`;
+
+    // ...open?id=FILE_ID
+    const u = new URL(url);
+    const id = u.searchParams.get('id');
+    if (id) return `https://drive.google.com/uc?export=view&id=${id}`;
+
+    // already direct or non-Drive
+    return url;
+  } catch { return url; }
+}
+
+// Fallback thumbnail URL (usually works even when view blocks)
+function toDriveThumbURL(fromUrl, size = 1600) {
+  // Try to extract ID from the given url (view or thumb)
+  const idMatch = fromUrl.match(/[?&]id=([^&]+)/) || fromUrl.match(/\/d\/([^/]+)/);
+  const id = idMatch ? idMatch[1] : null;
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${size}` : fromUrl;
+}
+
+// Convert an array of raw links
+function convertDriveLinks(links) {
+  return links.map(toDriveViewURL);
+}
+
+
+const projectImages = convertDriveLinks(rawLinks);
+console.log('Converted images:', projectImages);
+
+
+
+
 // ===== Projects slider + details =====
 (function(){
-  // 1) Your projects data (edit this!)
-  // - images: first item is the main image for the card
-  // - short: brief description for the slider card
-  // - long: detailed text for the modal
-  // - scope/materials: arrays shown in modal lists
+  // Data source: edit/extend this array to add real projects
   const projectsData = [
     {
-      title: "Bathroom Refresh",
-      images: [
-        "https://images.unsplash.com/photo-1584624276572-3dd0fde2e5f8?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1584624276571-888f1b4c3fd9?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1598300053655-c3cff51e1f86?q=80&w=1200&auto=format&fit=crop"
-      ],
+      title: "Kitchen Refresh",
+       images: convertDriveLinks([
+      "https://drive.google.com/file/d/1kuc3XVPdYM4HBfp1wlSXtdOixckAD-6l/view?usp=sharing",
+      "https://drive.google.com/file/d/1Bl_hzrODTg921Mrt6Dk4H4o7f2djkeGD/view?usp=sharing",
+      "https://drive.google.com/file/d/12dUcla_q4OX5BL1zA305NcAnUct-93M6/view?usp=sharing"
+      ]),
       short: "Tile repair, vanity, and new fixtures.",
       long: "We repaired damaged substrate, set new porcelain tile with waterproof underlayment, installed a modern vanity and fixtures, and sealed all wet areas.",
       scope: ["Tile demo & install", "Vanity + faucet install", "Grout & seal", "Trim & paint touch-ups"],
@@ -136,13 +179,34 @@ document.addEventListener('keydown', (e) => {
     {
       title: "Deck Repair",
       images: [
-        "https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=1200&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1505691723518-36a1a1f5a0d2?q=80&w=1200&auto=format&fit=crop"
+      "https://drive.google.com/file/d/1WO1MEp3v3EpzZiEA3uHxgZCF3uGmyrss/view?usp=sharing",
+      "https://drive.google.com/file/d/1JMZphYUEu3I0oRMRzy4XcXodtrFlk0bM/view?usp=sharing",   
+      "https://drive.google.com/file/d/1qGhSW1I29TNlYHV4TXCW3lKBAvhK-unh/view?usp=sharing",
+      "https://drive.google.com/file/d/1oVvCfeMQWGJIYx7trtAkXwXtxbobuWc4/view?usp=sharing",
+      "https://drive.google.com/file/d/1Y8-WcaAoJrGuJZvtrs8ie9jyVUz_jAet/view?usp=sharing",
+      "https://drive.google.com/file/d/1IURtLSbAPEBkmoeYELUdlJbdjOaaNLzM/view?usp=sharing",
+      "https://drive.google.com/file/d/1sgkzuiwMU1K6y-F4WrKftozFXeA7V99Z/view?usp=sharing"
+
       ],
       short: "Board replacement and protective staining.",
-      long: "We replaced warped decking, reinforced joists at ledger, and applied a penetrating oil-based stain for weather resistance.",
-      scope: ["Board replacement", "Hardware & joist reinforcement", "Power wash", "Stain application"],
-      materials: ["Cedar boards", "Simpson joist hangers", "Exterior screws", "Penetrating deck stain"]
+      long: "We replaced warped decking, reinforced joists at ledger, and applied a penetrating oil-based stain.",
+      scope: ["Board replacement", "Joist reinforcement", "Power wash", "Stain application"],
+      materials: ["Cedar boards", "Exterior screws", "Oil-based deck stain"]
+    },
+    {
+      title: "Office Paint & Flooring",
+      images: [
+        "https://drive.google.com/file/d/1FqggCLayaXFZyRnzRTWy2MRWEtS9jKrH/view?usp=sharing",
+        "https://drive.google.com/file/d/1Iv2tUhN284h9EGA-htvzMza9THTV3rbR/view?usp=sharing",
+        "https://drive.google.com/file/d/1TcTyvOEfcnIDbP3jzmbqV-DeWwQUa-HF/view?usp=sharing",
+        "https://drive.google.com/file/d/1-7cBU3CVT8orUlr1oHHw299Zw4Pb1jli/view?usp=sharing",
+        "https://drive.google.com/file/d/1UvHWHfifgtYVk2JGwNm8_dMiPVi7156n/view?usp=sharing",
+        "https://drive.google.com/file/d/16NsnfJXlJPBEtYhsUnikqOR9sZTuTp9Q/view?usp=sharing"
+      ],
+      short: "Weekend refresh to avoid downtime.",
+      long: "We prepped surfaces, sprayed walls/ceilings after hours, and installed commercial LVP with new transitions.",
+      scope: ["Mask & prep", "Ceiling/wall paint", "LVP install", "Transitions & base"],
+      materials: ["Acrylic interior paint", "Commercial LVP", "Reducer transitions", "Cove base"]
     },
     {
       title: "Office Paint & Flooring",
@@ -151,21 +215,30 @@ document.addEventListener('keydown', (e) => {
         "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop"
       ],
       short: "Weekend refresh to avoid downtime.",
-      long: "We prepped surfaces, sprayed walls/ceilings after hours, and installed commercial LVP with new transitions and base for a clean, durable finish.",
-      scope: ["Mask & prep", "Ceiling/wall paint", "LVP flooring install", "Transitions & base"],
-      materials: ["Acrylic interior paint (eggshell)", "Commercial LVP planks", "Reducer transitions", "Cove base"]
+      long: "We prepped surfaces, sprayed walls/ceilings after hours, and installed commercial LVP with new transitions.",
+      scope: ["Mask & prep", "Ceiling/wall paint", "LVP install", "Transitions & base"],
+      materials: ["Acrylic interior paint", "Commercial LVP", "Reducer transitions", "Cove base"]
     }
   ];
 
-  // 2) Render slider
-  const slidesEl = document.getElementById('projectSlides');
-  const dotsEl = document.getElementById('projectDots');
-  if (!slidesEl || !dotsEl) return;
+    // <img src="${p.images[0]}" alt="${p.title}"></img>
+      // <img src="${toDriveThumbURL(p.images[0])}" alt="${p.title}"></img> 
 
+  // Containers
+  const slidesEl = document.getElementById('projectSlides');
+  const dotsEl   = document.getElementById('projectDots');
+  if (!slidesEl || !dotsEl) { console.warn('[Projects] Missing containers'); return; }
+
+  // Render slides
   slidesEl.innerHTML = projectsData.map((p, i) => `
     <div class="slide" data-index="${i}">
       <article class="project-card">
-        <img src="${p.images[0]}" alt="${p.title}">
+      
+        <img
+          src="${toDriveViewURL(p.images[0])}"
+          alt="${p.title}"
+          onerror="this.onerror=null; this.src='${toDriveThumbURL(p.images[0])}'"
+        />
         <div class="pc-body">
           <h4>${p.title}</h4>
           <p>${p.short}</p>
@@ -177,22 +250,106 @@ document.addEventListener('keydown', (e) => {
     </div>
   `).join("");
 
-  dotsEl.innerHTML = projectsData.map((_, i) =>
-    `<button class="proj-dot" data-dot="${i}" aria-label="Go to slide ${i+1}"></button>`
-  ).join("");
 
-  const slides = Array.from(slidesEl.children);
-  const dots = Array.from(dotsEl.querySelectorAll('.proj-dot'));
-  let current = 0;
+  // Silder functionality
 
-  function updateSlider(){
-    slidesEl.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  // Render dots
+  // dotsEl.innerHTML = projectsData.map((_, i) =>
+  //   `<button class="proj-dot" data-dot="${i}" aria-label="Go to slide ${i+1}"></button>`
+  // ).join("");
+
+
+  //   const slides = Array.from(slidesEl.children);
+  //   let current = 0;
+
+  //   function updateSlider() {
+  //     slidesEl.style.transform = `translateX(-${current * (100 / 4)}%)`;
+  //   }
+
+ 
+  //   const prevBtn = document.querySelector('.projects-slider .prev');
+  //   const nextBtn = document.querySelector('.projects-slider .next');
+
+  //   prevBtn?.addEventListener('click', () => {
+  //     if (current > 0) {
+  //       current--;
+  //       updateSlider();
+  //     }
+  //   });
+
+  //   nextBtn?.addEventListener('click', () => {
+  //     if (current < slides.length - 5) {
+  //       current++;
+  //       updateSlider();
+  //     }
+  //   });
+
+  //   updateSlider();
+
+
+
+const slides = Array.from(slidesEl.children);
+const prevBtn = document.querySelector('.projects-slider .prev');
+const nextBtn = document.querySelector('.projects-slider .next');
+
+let current = 0;
+
+function getVisibleCount(){
+  return window.innerWidth <= 800 ? 1 : 5;   // 1 on mobile, 5 on desktop
+}
+let visible = getVisibleCount();
+
+function updateSlider(){
+  slidesEl.style.transform = `translateX(-${current * (100 / visible)}%)`;
+}
+
+function clampCurrent(){
+  const maxStart = Math.max(0, slides.length - visible);
+  if (current > maxStart) current = maxStart;
+  if (current < 0) current = 0;
+}
+
+prevBtn?.addEventListener('click', () => {
+  if (current > 0){
+    current--;
+    updateSlider();
   }
+});
 
-  // Nav buttons
-  const prevBtn = document.querySelector('.projects-slider .prev');
-  const nextBtn = document.querySelector('.projects-slider .next');
+nextBtn?.addEventListener('click', () => {
+  if (current < slides.length - visible){
+    current++;
+    updateSlider();
+  }
+});
+
+window.addEventListener('resize', () => {
+  const v = getVisibleCount();
+  if (v !== visible){
+    visible = v;
+    clampCurrent();
+    updateSlider();
+  }
+});
+
+updateSlider();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
   prevBtn?.addEventListener('click', () => { current = (current - 1 + slides.length) % slides.length; updateSlider(); });
   nextBtn?.addEventListener('click', () => { current = (current + 1) % slides.length; updateSlider(); });
 
@@ -206,14 +363,14 @@ document.addEventListener('keydown', (e) => {
 
   updateSlider();
 
-  // 3) Modal (details)
-  const modal = document.getElementById('projectModal');
-  const galleryMain = document.getElementById('galleryMain');
-  const thumbsEl = document.getElementById('galleryThumbs');
-  const titleEl = document.getElementById('projectModalTitle');
-  const longEl = document.getElementById('projectLong');
-  const scopeEl = document.getElementById('projectScope');
-  const materialsEl = document.getElementById('projectMaterials');
+  // ===== Details modal
+  const modal        = document.getElementById('projectModal');
+  const galleryMain  = document.getElementById('galleryMain');
+  const thumbsEl     = document.getElementById('galleryThumbs');
+  const titleEl      = document.getElementById('projectModalTitle');
+  const longEl       = document.getElementById('projectLong');
+  const scopeEl      = document.getElementById('projectScope');
+  const materialsEl  = document.getElementById('projectMaterials');
   let galIndex = 0;
   let currentProj = null;
 
@@ -222,49 +379,54 @@ document.addEventListener('keydown', (e) => {
     galIndex = 0;
 
     titleEl.textContent = currentProj.title;
-    galleryMain.src = currentProj.images[galIndex];
-    galleryMain.alt = currentProj.title;
+  
+    galleryMain.src = toDriveThumbURL(currentProj.images[galIndex]);
+    galleryMain.alt = currentProj.title;  
     longEl.textContent = currentProj.long;
-
     scopeEl.innerHTML = currentProj.scope.map(x => `<li>${x}</li>`).join("");
     materialsEl.innerHTML = currentProj.materials.map(x => `<li>${x}</li>`).join("");
 
+
+
     thumbsEl.innerHTML = currentProj.images.map((src, idx) =>
-      `<button data-t="${idx}" class="${idx===0 ? 'active' : ''}"><img src="${src}" alt="Thumb ${idx+1}"></button>`
+      `<button data-t="${idx}" class="${idx===0 ? 'active' : ''}">
+        <img src="${toDriveThumbURL(src)}" alt="Thumb ${idx+1}">
+      </button>`
     ).join("");
-
     modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('noscroll'); // reuse from previous modal CSS
+    document.body.classList.add('noscroll');
   }
-
   function closeProject(){
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('noscroll');
   }
+  function updateThumbActive(){
+    Array.from(thumbsEl.children).forEach((btn, i) => btn.classList.toggle('active', i === galIndex));
+  }
 
-  // open on Details
+  // Open Details buttons
   slidesEl.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action="details"]');
     if (!btn) return;
-    const idx = Number(btn.getAttribute('data-index')) || 0;
-    openProject(idx);
+    openProject(Number(btn.getAttribute('data-index')) || 0);
   });
 
-  // gallery controls
+
   document.querySelector('.gal-prev')?.addEventListener('click', () => {
-    if (!currentProj) return;
-    galIndex = (galIndex - 1 + currentProj.images.length) % currentProj.images.length;
-    galleryMain.src = currentProj.images[galIndex];
-    updateThumbActive();
+  if (!currentProj) return;
+  galIndex = (galIndex - 1 + currentProj.images.length) % currentProj.images.length;
+  galleryMain.src = toDriveThumbURL(currentProj.images[galIndex]);  // ✅ fixed
+  updateThumbActive();
   });
   document.querySelector('.gal-next')?.addEventListener('click', () => {
-    if (!currentProj) return;
-    galIndex = (galIndex + 1) % currentProj.images.length;
-    galleryMain.src = currentProj.images[galIndex];
-    updateThumbActive();
+  if (!currentProj) return;
+  galIndex = (galIndex + 1) % currentProj.images.length;
+  galleryMain.src = toDriveThumbURL(currentProj.images[galIndex]);  // ✅ fixed
+  updateThumbActive();
   });
 
-  // thumbs
+
+  // Thumbs click
   thumbsEl.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-t]');
     if (!b || !currentProj) return;
@@ -273,20 +435,10 @@ document.addEventListener('keydown', (e) => {
     updateThumbActive();
   });
 
-  function updateThumbActive(){
-    Array.from(thumbsEl.children).forEach((btn, i) => {
-      btn.classList.toggle('active', i === galIndex);
-    });
-  }
-
-  // close modal
+  // Close
   modal.addEventListener('click', (e) => {
     const t = e.target;
-    if (t.hasAttribute('data-close') || t.classList.contains('modal-backdrop')) {
-      closeProject();
-    }
+    if (t.hasAttribute('data-close') || t.classList.contains('modal-backdrop')) closeProject();
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeProject();
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProject(); });
 })();

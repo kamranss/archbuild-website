@@ -256,93 +256,160 @@ body.noscroll{ overflow:hidden; }
 
 
 
-/* Project Section */
+  /* Project Section */
 
-/* ===== Projects slider ===== */
-.projects-slider{
-  position:relative; margin-top:14px;
-  background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px;
-}
-.slides{
-  display:flex; overflow:hidden; position:relative;
-  scroll-behavior:smooth;
-  /* we’ll move slides with translateX in JS */
-}
-.slide{
-  min-width:100%; flex:0 0 100%;
-  padding:8px;
-}
-.project-card{
+  /* ===== Projects slider ===== */
+  .projects-slider{
+    position:relative; margin-top:14px;
+    background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px;
+  }
+ 
+  .slides {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    will-change: transform;
+  }
+
+  /* .slide {
+    min-width: 25%;    
+    flex: 0 0 25%;     
+    box-sizing: border-box; 
+    padding: 8px;
+  } */
+
+
+  .slide{
+  flex: 0 0 calc(100% / var(--visible, 4));
+  min-width: calc(100% / var(--visible, 4));
+  box-sizing: border-box;
+  padding: 0;          /* important: no padding on the slide itself */
+  }
+
+  /* .project-card{
+    background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden;
+    display:grid; grid-template-columns: 1fr; gap:0;
+    box-shadow:0 8px 22px rgba(31,42,68,.06);
+  } */
+
+
+  .project-card{
   background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden;
   display:grid; grid-template-columns: 1fr; gap:0;
   box-shadow:0 8px 22px rgba(31,42,68,.06);
-}
-.project-card img{
-  width:100%; height:280px; object-fit:cover; display:block;
-}
-.project-card .pc-body{
-  padding:14px;
-}
-.project-card h4{ margin:0 0 6px; }
-.project-card p{ margin:0 0 12px; color:var(--muted); }
-.project-card .row{ display:flex; gap:10px; }
+  margin: 8px;        /* safe: margin inside slide box */
+  } 
+  .project-card img{
+    width:100%; height:280px; object-fit:cover; display:block;
+  }
+  .project-card .pc-body{
+    padding:14px;
+  }
+  .project-card h4{ margin:0 0 6px; }
+  .project-card p{ margin:0 0 12px; color:var(--muted); }
+  .project-card .row{ display:flex; gap:10px; }
 
-/* Slider arrows */
-.proj-nav{
-  position:absolute; top:50%; transform:translateY(-50%);
-  background:var(--navy); color:#fff; border:none; width:36px; height:36px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-  box-shadow:0 6px 16px rgba(0,0,0,.25);
-}
-.proj-nav:hover{ filter:brightness(1.1); }
-.proj-nav.prev{ left:8px; }
-.proj-nav.next{ right:8px; }
+  /* Slider arrows */
 
-/* Dots */
-.proj-dots{ display:flex; gap:8px; justify-content:center; margin-top:10px; }
-.proj-dot{
-  width:8px; height:8px; border-radius:50%; background:#cbd5e1; border:0; cursor:pointer;
-}
-.proj-dot.active{ background:var(--gold); }
+  /* .proj-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:var(--navy); color:#fff; border:none; width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    box-shadow:0 6px 16px rgba(0,0,0,.25);
+  } */
 
-/* ===== Project details modal gallery ===== */
-.gallery{
-  position:relative; display:flex; align-items:center; justify-content:center;
-  background:#0b0f1d; border-radius:10px; padding:8px;
-}
-.gallery img{
-  max-height:360px; width:100%; object-fit:contain; background:#000; border-radius:8px;
-}
-.gal-nav{
-  position:absolute; top:50%; transform:translateY(-50%);
-  background:rgba(0,0,0,.55); color:#fff; border:none; width:36px; height:36px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-}
-.gal-prev{ left:8px; }
-.gal-next{ right:8px; }
+  .proj-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,.25);
+    z-index: 5;   /* 👈 add this */
+  }
 
-.thumbs{
-  display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;
-}
-.thumbs button{
-  border:1px solid var(--border); border-radius:8px; padding:0; background:#fff; cursor:pointer;
-  overflow:hidden;
-}
-.thumbs img{
-  width:90px; height:70px; object-fit:cover; display:block;
-}
-.thumbs button.active{ outline:2px solid var(--gold); }
+  .proj-nav:hover{ filter:brightness(1.1); }
+  .proj-nav.prev{ left:8px; }
+  .proj-nav.next{ right:8px; }
 
-/* Details grid */
-.proj-details{ margin-top:12px; }
-.proj-meta{
-  display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:10px;
-}
-.proj-meta h4{ margin:0 0 6px; }
-.proj-meta ul{ margin:0; padding-left:18px; }
+  /* Dots */
+  .proj-dots{ display:flex; gap:8px; justify-content:center; margin-top:10px; }
+  .proj-dot{
+    width:8px; height:8px; border-radius:50%; background:#cbd5e1; border:0; cursor:pointer;
+  }
+  .proj-dot.active{ background:var(--gold); }
 
-/* Small screens */
-@media (max-width: 800px){
+  /* ===== Project details modal gallery ===== */
+  .gallery{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    background:#0b0f1d; border-radius:10px; padding:8px;
+  }
+  .gallery img{
+    max-height:360px; width:100%; object-fit:contain; background:#000; border-radius:8px;
+  }
+  .gal-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:rgba(0,0,0,.55); color:#fff; border:none; width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .gal-prev{ left:8px; }
+  .gal-next{ right:8px; }
+
+  .thumbs{
+    display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;
+  }
+  .thumbs button{
+    border:1px solid var(--border); border-radius:8px; padding:0; background:#fff; cursor:pointer;
+    overflow:hidden;
+  }
+  .thumbs img{
+    width:90px; height:70px; object-fit:cover; display:block;
+  }
+  .thumbs button.active{ outline:2px solid var(--gold); }
+
+  /* Details grid */
+  .proj-details{ margin-top:12px; }
+  .proj-meta{
+    display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:10px;
+  }
+  .proj-meta h4{ margin:0 0 6px; }
+  .proj-meta ul{ margin:0; padding-left:18px; }
+
+  /* Small screens */
+  /* @media (max-width: 800px){
+    .project-card img{ height:220px; }
+    .proj-meta{ grid-template-columns:1fr; }
+  } */
+
+  @media (max-width: 800px){
+  :root { --visible: 1; }  /* optional; JS also sets it */
   .project-card img{ height:220px; }
-  .proj-meta{ grid-template-columns:1fr; }
+  }
+
+  /* @media (max-width: 800px){
+  .slide{
+    min-width: 100%;
+    flex: 0 0 100%;
+  }
+} */
+
+
+@media (max-width: 800px){
+  .slides{ width: 100%; overflow: hidden; } /* viewport */
+  .slide{
+    min-width: 100%;
+    flex: 0 0 100%;
+    padding: 0;                 /* ← remove padding so no white gap */
+    box-sizing: border-box;
+  }
+  .project-card{ margin: 8px; }  /* keep some spacing via margin instead */
 }

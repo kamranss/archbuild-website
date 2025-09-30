@@ -46,6 +46,75 @@
       </div>
     </section>
 
+
+
+
+      <!-- Projects (Slider + Details Modal) -->
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <h2>Recent Projects</h2>
+
+    <div class="projects-slider" aria-label="Projects slider">
+      <button class="proj-nav prev" aria-label="Previous project">‹</button>
+
+      <div class="slides" id="projectSlides">
+        <!-- Slides will be rendered here by JS -->
+      </div>
+
+      <button class="proj-nav next" aria-label="Next project">›</button>
+    </div>
+
+    <div class="proj-dots" id="projectDots" aria-label="Slide indicators">
+      <!-- Dots will be rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Project Details Modal -->
+<div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-labelledby="projectModalTitle" aria-modal="true">
+  <div class="modal-backdrop" data-close="pmodal"></div>
+
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="projectModalTitle">Project Title</h3>
+      <button class="modal-close" aria-label="Close" data-close="pmodal">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Gallery -->
+      <div class="gallery">
+        <button class="gal-nav gal-prev" aria-label="Previous image">‹</button>
+        <img id="galleryMain" src="" alt="Project image" />
+        <button class="gal-nav gal-next" aria-label="Next image">›</button>
+      </div>
+
+      <div class="thumbs" id="galleryThumbs">
+        <!-- Thumbnails added by JS -->
+      </div>
+
+      <!-- Details -->
+      <div class="proj-details">
+        <p id="projectLong"></p>
+
+        <div class="proj-meta">
+          <div>
+            <h4>Scope</h4>
+            <ul id="projectScope"></ul>
+          </div>
+          <div>
+            <h4>Materials</h4>
+            <ul id="projectMaterials"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" data-close="pmodal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
     <!-- Services -->
     <section id="services" class="section">
       <div class="container">
@@ -92,35 +161,9 @@
       </div>
     </section>
 
-    <!-- Projects (static cards for now; we can make dynamic later) -->
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <h2>Recent Projects</h2>
-        <div class="grid">
-          <div class="card project">
-            <div class="project-img"></div>
-            <div class="project-body">
-              <h4>Bathroom Refresh</h4>
-              <p>Tile repair, vanity install, and new fixtures.</p>
-            </div>
-          </div>
-          <div class="card project">
-            <div class="project-img"></div>
-            <div class="project-body">
-              <h4>Deck Repair</h4>
-              <p>Board replacement and protective staining.</p>
-            </div>
-          </div>
-          <div class="card project">
-            <div class="project-img"></div>
-            <div class="project-body">
-              <h4>Office Paint & Flooring</h4>
-              <p>Weekend work to avoid downtime.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+
+  
+
 
       <!-- Reviews -->
 <section id="reviews" class="section section-alt">
